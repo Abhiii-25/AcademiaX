@@ -1,0 +1,656 @@
+/* ============================================================
+   AcademiaX Design Tokens
+   Palette: institutional indigo + brass accent + parchment
+   Type: Fraunces (display) / Inter (UI + data)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Core palette */
+  --ax-navy-950: #131b30;
+  --ax-navy-900: #1e2a4a;
+  --ax-navy-800: #283962;
+  --ax-navy-700: #34477a;
+  --ax-navy-100: #e7eaf3;
+
+  --ax-brass-500: #c9a55c;
+  --ax-brass-600: #b5904a;
+  --ax-brass-100: #f3e9d2;
+
+  --ax-parchment: #f7f6f2;
+  --ax-parchment-dark: #efece4;
+  --ax-paper: #ffffff;
+
+  --ax-ink: #1c2333;
+  --ax-ink-soft: #545b6e;
+  --ax-ink-faint: #8a8f9e;
+
+  --ax-border: #e3e1d9;
+  --ax-border-strong: #cfccc0;
+
+  --ax-success: #2f7d5e;
+  --ax-success-bg: #e6f2ec;
+  --ax-danger: #b3452f;
+  --ax-danger-bg: #f8e9e5;
+  --ax-warning: #b5822a;
+  --ax-warning-bg: #f7edd9;
+  --ax-info: #2f5f7d;
+  --ax-info-bg: #e6eff5;
+
+  /* Type */
+  --ax-font-display: 'Fraunces', Georgia, serif;
+  --ax-font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Radii / shadow */
+  --ax-radius-sm: 6px;
+  --ax-radius: 10px;
+  --ax-radius-lg: 16px;
+  --ax-shadow-sm: 0 1px 2px rgba(19, 27, 48, 0.06), 0 1px 1px rgba(19, 27, 48, 0.04);
+  --ax-shadow: 0 4px 16px rgba(19, 27, 48, 0.08);
+  --ax-shadow-lg: 0 12px 32px rgba(19, 27, 48, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--ax-font-body);
+  color: var(--ax-ink);
+  background: var(--ax-parchment);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, .ax-display {
+  font-family: var(--ax-font-display);
+  color: var(--ax-navy-900);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: var(--ax-navy-800);
+}
+
+/* Visible keyboard focus - accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+.form-control:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid var(--ax-brass-500);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ============================================================
+   Signature element: the "ledger rule" — a thin brass rule with
+   a small roman-numeral eyebrow, used on section/page headers
+   to evoke an academic transcript. Used sparingly.
+   ============================================================ */
+.ax-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.35rem;
+}
+
+.ax-eyebrow__mark {
+  font-family: var(--ax-font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ax-brass-600);
+  letter-spacing: 0.08em;
+}
+
+.ax-eyebrow__rule {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--ax-brass-500), transparent);
+  max-width: 120px;
+}
+
+/* ============================================================
+   Layout shell
+   ============================================================ */
+.ax-shell {
+  display: flex;
+  min-height: 100vh;
+  background: var(--ax-parchment);
+}
+
+.ax-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ax-content {
+  flex: 1;
+  padding: 1.75rem 2rem 3rem;
+}
+
+@media (max-width: 767.98px) {
+  .ax-content {
+    padding: 1.25rem 1rem 2.5rem;
+  }
+}
+
+/* ============================================================
+   Sidebar
+   ============================================================ */
+.ax-sidebar {
+  width: 264px;
+  flex-shrink: 0;
+  background: var(--ax-navy-900);
+  color: #dbe1f0;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  transition: transform 0.2s ease;
+  z-index: 1040;
+}
+
+.ax-sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1.4rem 1.35rem 1.1rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.ax-sidebar__brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: linear-gradient(155deg, var(--ax-brass-500), var(--ax-brass-600));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--ax-font-display);
+  font-weight: 700;
+  color: var(--ax-navy-950);
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.ax-sidebar__brand-text {
+  font-family: var(--ax-font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.1;
+}
+
+.ax-sidebar__brand-sub {
+  font-size: 0.68rem;
+  color: rgba(255,255,255,0.55);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ax-sidebar__section-label {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255,255,255,0.35);
+  padding: 1.1rem 1.35rem 0.4rem;
+}
+
+.ax-nav {
+  list-style: none;
+  margin: 0;
+  padding: 0.4rem 0.75rem;
+  flex: 1;
+}
+
+.ax-nav__item + .ax-nav__item {
+  margin-top: 2px;
+}
+
+.ax-nav__link {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--ax-radius-sm);
+  color: rgba(255,255,255,0.72);
+  text-decoration: none;
+  font-size: 0.89rem;
+  font-weight: 500;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.ax-nav__link i {
+  font-size: 1.02rem;
+  width: 18px;
+  text-align: center;
+  opacity: 0.85;
+}
+
+.ax-nav__link:hover {
+  background: rgba(255,255,255,0.06);
+  color: #fff;
+}
+
+.ax-nav__link.active {
+  background: rgba(201, 165, 92, 0.16);
+  color: #fff;
+  box-shadow: inset 3px 0 0 var(--ax-brass-500);
+}
+
+.ax-sidebar__footer {
+  padding: 0.9rem 1.1rem 1.2rem;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.4);
+}
+
+.ax-sidebar-backdrop {
+  display: none;
+}
+
+@media (max-width: 991.98px) {
+  .ax-sidebar {
+    position: fixed;
+    transform: translateX(-100%);
+  }
+  .ax-sidebar.is-open {
+    transform: translateX(0);
+    box-shadow: var(--ax-shadow-lg);
+  }
+  .ax-sidebar-backdrop.is-open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(19,27,48,0.45);
+    z-index: 1035;
+  }
+}
+
+/* ============================================================
+   Topbar
+   ============================================================ */
+.ax-topbar {
+  height: 64px;
+  flex-shrink: 0;
+  background: var(--ax-paper);
+  border-bottom: 1px solid var(--ax-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+.ax-topbar__menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  color: var(--ax-navy-900);
+}
+
+@media (max-width: 991.98px) {
+  .ax-topbar__menu-btn {
+    display: inline-flex;
+  }
+}
+
+.ax-topbar__title {
+  font-family: var(--ax-font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ax-navy-900);
+  margin: 0;
+}
+
+.ax-topbar__user {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  cursor: pointer;
+}
+
+.ax-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--ax-navy-100);
+  color: var(--ax-navy-800);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   Cards / stat cards
+   ============================================================ */
+.ax-card {
+  background: var(--ax-paper);
+  border: 1px solid var(--ax-border);
+  border-radius: var(--ax-radius);
+  box-shadow: var(--ax-shadow-sm);
+}
+
+.ax-card__header {
+  padding: 1.1rem 1.3rem;
+  border-bottom: 1px solid var(--ax-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ax-card__body {
+  padding: 1.3rem;
+}
+
+.ax-stat-card {
+  background: var(--ax-paper);
+  border: 1px solid var(--ax-border);
+  border-radius: var(--ax-radius);
+  padding: 1.15rem 1.3rem;
+  box-shadow: var(--ax-shadow-sm);
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.ax-stat-card__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  background: var(--ax-navy-100);
+  color: var(--ax-navy-800);
+}
+
+.ax-stat-card__value {
+  font-family: var(--ax-font-display);
+  font-size: 1.65rem;
+  font-weight: 600;
+  color: var(--ax-navy-900);
+  line-height: 1.1;
+}
+
+.ax-stat-card__label {
+  font-size: 0.8rem;
+  color: var(--ax-ink-soft);
+  margin-top: 0.2rem;
+}
+
+/* ============================================================
+   Tables
+   ============================================================ */
+.ax-table-wrap {
+  background: var(--ax-paper);
+  border: 1px solid var(--ax-border);
+  border-radius: var(--ax-radius);
+  overflow: hidden;
+  box-shadow: var(--ax-shadow-sm);
+}
+
+.ax-table {
+  margin-bottom: 0;
+}
+
+.ax-table thead th {
+  background: var(--ax-parchment-dark);
+  color: var(--ax-ink-soft);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+  border-bottom: 1px solid var(--ax-border);
+  padding: 0.75rem 1rem;
+  white-space: nowrap;
+}
+
+.ax-table tbody td {
+  padding: 0.75rem 1rem;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--ax-border);
+  font-size: 0.88rem;
+}
+
+.ax-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.ax-table tbody tr:hover {
+  background: var(--ax-parchment);
+}
+
+.ax-roll {
+  font-family: var(--ax-font-body);
+  font-weight: 600;
+  color: var(--ax-navy-800);
+  letter-spacing: 0.02em;
+}
+
+/* ============================================================
+   Badges / status pills
+   ============================================================ */
+.ax-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.ax-badge--success { background: var(--ax-success-bg); color: var(--ax-success); }
+.ax-badge--danger { background: var(--ax-danger-bg); color: var(--ax-danger); }
+.ax-badge--warning { background: var(--ax-warning-bg); color: var(--ax-warning); }
+.ax-badge--info { background: var(--ax-info-bg); color: var(--ax-info); }
+.ax-badge--neutral { background: var(--ax-navy-100); color: var(--ax-navy-800); }
+
+/* ============================================================
+   Buttons - brass primary
+   ============================================================ */
+.btn-brass {
+  background: var(--ax-brass-500);
+  border-color: var(--ax-brass-500);
+  color: var(--ax-navy-950);
+  font-weight: 600;
+}
+
+.btn-brass:hover, .btn-brass:focus {
+  background: var(--ax-brass-600);
+  border-color: var(--ax-brass-600);
+  color: var(--ax-navy-950);
+}
+
+.btn-navy {
+  background: var(--ax-navy-900);
+  border-color: var(--ax-navy-900);
+  color: #fff;
+  font-weight: 600;
+}
+
+.btn-navy:hover, .btn-navy:focus {
+  background: var(--ax-navy-800);
+  border-color: var(--ax-navy-800);
+  color: #fff;
+}
+
+.btn-outline-navy {
+  border-color: var(--ax-navy-700);
+  color: var(--ax-navy-800);
+  font-weight: 500;
+}
+
+.btn-outline-navy:hover {
+  background: var(--ax-navy-900);
+  border-color: var(--ax-navy-900);
+  color: #fff;
+}
+
+/* ============================================================
+   Forms
+   ============================================================ */
+.ax-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ax-navy-900);
+  margin-bottom: 0.3rem;
+}
+
+.form-control, .form-select {
+  border-color: var(--ax-border-strong);
+  font-size: 0.9rem;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--ax-brass-500);
+  box-shadow: 0 0 0 0.2rem rgba(201, 165, 92, 0.18);
+}
+
+.invalid-feedback {
+  font-size: 0.78rem;
+}
+
+/* ============================================================
+   Auth page (login)
+   ============================================================ */
+.ax-auth-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  background: var(--ax-navy-950);
+}
+
+@media (max-width: 991.98px) {
+  .ax-auth-shell {
+    grid-template-columns: 1fr;
+  }
+  .ax-auth-shell__aside {
+    display: none;
+  }
+}
+
+.ax-auth-shell__aside {
+  position: relative;
+  padding: 3.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(201,165,92,0.14), transparent 45%),
+    linear-gradient(165deg, var(--ax-navy-900), var(--ax-navy-950));
+  color: #eef0f7;
+  overflow: hidden;
+}
+
+.ax-auth-shell__aside::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+  background-size: 42px 42px;
+  pointer-events: none;
+}
+
+.ax-auth-shell__form {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: var(--ax-parchment);
+}
+
+.ax-auth-card {
+  width: 100%;
+  max-width: 400px;
+}
+
+.ax-auth-quote {
+  font-family: var(--ax-font-display);
+  font-size: 1.6rem;
+  line-height: 1.35;
+  max-width: 420px;
+  position: relative;
+  z-index: 1;
+}
+
+.ax-auth-quote small {
+  display: block;
+  margin-top: 1rem;
+  font-family: var(--ax-font-body);
+  font-size: 0.8rem;
+  color: rgba(238,240,247,0.55);
+  letter-spacing: 0.03em;
+}
+
+/* ============================================================
+   Misc utilities
+   ============================================================ */
+.ax-empty-state {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  color: var(--ax-ink-soft);
+}
+
+.ax-empty-state i {
+  font-size: 2.2rem;
+  color: var(--ax-border-strong);
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.ax-progress-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--ax-navy-100);
+  overflow: hidden;
+}
+
+.ax-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--ax-brass-500), var(--ax-brass-600));
+  border-radius: 999px;
+}
+
+.ax-spinner-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 0;
+}

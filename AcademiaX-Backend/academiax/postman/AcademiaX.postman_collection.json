@@ -1,0 +1,642 @@
+{
+  "info": {
+    "name": "AcademiaX API",
+    "description": "Complete API collection for AcademiaX - Smart Learning and Academic Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "token", "value": "" },
+    { "key": "departmentId", "value": "1" },
+    { "key": "studentId", "value": "1" },
+    { "key": "facultyId", "value": "1" },
+    { "key": "courseId", "value": "1" },
+    { "key": "quizId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "01 - Auth",
+      "item": [
+        {
+          "name": "Login (Admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json && json.data && json.data.token) {",
+                  "  pm.collectionVariables.set('token', json.data.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@academiax.com\",\n  \"password\": \"Admin@123\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/login"
+          },
+          "response": [
+            {
+              "name": "Success",
+              "body": "{\n  \"success\": true,\n  \"message\": \"Login successful\",\n  \"data\": {\n    \"token\": \"eyJhbGciOi...\",\n    \"tokenType\": \"Bearer\",\n    \"userId\": 1,\n    \"name\": \"System Administrator\",\n    \"email\": \"admin@academiax.com\",\n    \"role\": \"ROLE_ADMIN\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/auth/me"
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 - Departments (Admin)",
+      "item": [
+        {
+          "name": "Create Department",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Computer Science and Engineering\",\n  \"code\": \"CSE\"\n}"
+            },
+            "url": "{{baseUrl}}/api/departments"
+          }
+        },
+        {
+          "name": "Get All Departments",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/departments"
+          }
+        },
+        {
+          "name": "Get Department By Id",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/departments/{{departmentId}}"
+          }
+        },
+        {
+          "name": "Update Department",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Computer Science Engineering\",\n  \"code\": \"CSE\"\n}"
+            },
+            "url": "{{baseUrl}}/api/departments/{{departmentId}}"
+          }
+        },
+        {
+          "name": "Delete Department",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/departments/{{departmentId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 - Students (Admin)",
+      "item": [
+        {
+          "name": "Create Student (Roll Number Auto-Generated)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ravi Kumar\",\n  \"email\": \"ravi.kumar@academiax.com\",\n  \"phone\": \"9876543210\",\n  \"password\": \"Student@123\",\n  \"departmentId\": 1,\n  \"year\": 2,\n  \"semester\": 3\n}"
+            },
+            "url": "{{baseUrl}}/api/students"
+          },
+          "response": [
+            {
+              "name": "Success",
+              "body": "{\n  \"success\": true,\n  \"message\": \"Student created successfully\",\n  \"data\": {\n    \"id\": 1,\n    \"name\": \"Ravi Kumar\",\n    \"email\": \"ravi.kumar@academiax.com\",\n    \"rollNumber\": \"CS001\",\n    \"departmentName\": \"Computer Science and Engineering\",\n    \"year\": 2,\n    \"semester\": 3,\n    \"status\": \"ACTIVE\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Filter Students by Department",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/students?departmentId={{departmentId}}"
+          }
+        },
+        {
+          "name": "Filter Students by Year & Semester",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/students?year=2&semester=3"
+          }
+        },
+        {
+          "name": "Get Student By Id",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/students/{{studentId}}"
+          }
+        },
+        {
+          "name": "Update Student",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ravi Kumar Reddy\",\n  \"phone\": \"9876543211\",\n  \"year\": 2,\n  \"semester\": 4\n}"
+            },
+            "url": "{{baseUrl}}/api/students/{{studentId}}"
+          }
+        },
+        {
+          "name": "Delete Student",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/students/{{studentId}}"
+          }
+        },
+        {
+          "name": "Get Student Progress (Admin/Faculty)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/students/{{studentId}}/progress"
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 - Faculty (Admin)",
+      "item": [
+        {
+          "name": "Create Faculty",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Dr. Anitha Rao\",\n  \"email\": \"anitha.rao@academiax.com\",\n  \"phone\": \"9123456780\",\n  \"password\": \"Faculty@123\",\n  \"employeeCode\": \"FAC001\",\n  \"departmentId\": 1,\n  \"designation\": \"Associate Professor\"\n}"
+            },
+            "url": "{{baseUrl}}/api/faculty"
+          }
+        },
+        {
+          "name": "Get All Faculty",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/faculty"
+          }
+        },
+        {
+          "name": "Filter Faculty by Department",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/faculty?departmentId={{departmentId}}"
+          }
+        },
+        {
+          "name": "Update Faculty",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Dr. Anitha K. Rao\",\n  \"phone\": \"9123456781\",\n  \"designation\": \"Professor\"\n}"
+            },
+            "url": "{{baseUrl}}/api/faculty/{{facultyId}}"
+          }
+        },
+        {
+          "name": "Delete Faculty",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/faculty/{{facultyId}}"
+          }
+        },
+        {
+          "name": "Faculty - My Assigned Courses",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/faculty/me/courses"
+          }
+        },
+        {
+          "name": "Faculty - My Assigned Students",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/faculty/me/students"
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 - Courses & Assignments",
+      "item": [
+        {
+          "name": "Create Course (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courseName\": \"Data Structures\",\n  \"courseCode\": \"CS201\",\n  \"description\": \"Fundamentals of data structures and algorithms\",\n  \"credits\": 4,\n  \"departmentId\": 1,\n  \"semester\": 3\n}"
+            },
+            "url": "{{baseUrl}}/api/courses"
+          }
+        },
+        {
+          "name": "Filter Courses",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/courses?departmentId={{departmentId}}&semester=3"
+          }
+        },
+        {
+          "name": "Assign Faculty to Course (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"facultyId\": 1,\n  \"courseId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/courses/assign-faculty"
+          }
+        },
+        {
+          "name": "Enroll Students to Course (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courseId\": 1,\n  \"studentIds\": [1, 2, 3]\n}"
+            },
+            "url": "{{baseUrl}}/api/courses/enroll-students"
+          }
+        },
+        {
+          "name": "Get Enrollments By Course",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/courses/{{courseId}}/enrollments"
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 - Attendance",
+      "item": [
+        {
+          "name": "Mark Attendance (Faculty)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courseId\": 1,\n  \"attendanceDate\": \"2026-07-16\",\n  \"records\": [\n    { \"studentId\": 1, \"status\": \"PRESENT\" },\n    { \"studentId\": 2, \"status\": \"ABSENT\" }\n  ]\n}"
+            },
+            "url": "{{baseUrl}}/api/attendance/mark"
+          }
+        },
+        {
+          "name": "Get Attendance For Student (Admin/Faculty)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/attendance/student/{{studentId}}"
+          }
+        },
+        {
+          "name": "My Attendance (Student)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/attendance/me"
+          }
+        },
+        {
+          "name": "My Attendance Percentage (Student)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/attendance/me/percentage"
+          }
+        },
+        {
+          "name": "Course Attendance Report (Admin/Faculty)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/attendance/report/course/{{courseId}}?date=2026-07-16"
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 - Study Materials",
+      "item": [
+        {
+          "name": "Upload Material (Faculty, multipart)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "request", "value": "{\"title\":\"Unit 1 Notes\",\"courseId\":1,\"materialType\":\"PDF\"}", "type": "text" },
+                { "key": "file", "type": "file", "src": "" }
+              ]
+            },
+            "url": "{{baseUrl}}/api/study-materials/upload"
+          }
+        },
+        {
+          "name": "Upload Video Link (Faculty, multipart)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "request", "value": "{\"title\":\"Lecture 1\",\"courseId\":1,\"materialType\":\"VIDEO_LINK\",\"videoUrl\":\"https://youtube.com/watch?v=example\"}", "type": "text" }
+              ]
+            },
+            "url": "{{baseUrl}}/api/study-materials/upload"
+          }
+        },
+        {
+          "name": "Get Materials By Course",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/study-materials/course/{{courseId}}"
+          }
+        },
+        {
+          "name": "Delete Material (Faculty)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/study-materials/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 - Quizzes",
+      "item": [
+        {
+          "name": "Create Quiz (Faculty)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Unit 1 Quiz\",\n  \"courseId\": 1,\n  \"durationMinutes\": 15,\n  \"questions\": [\n    {\n      \"questionText\": \"What is a stack?\",\n      \"marks\": 5,\n      \"options\": [\n        { \"optionText\": \"LIFO structure\", \"isCorrect\": true },\n        { \"optionText\": \"FIFO structure\", \"isCorrect\": false }\n      ]\n    }\n  ]\n}"
+            },
+            "url": "{{baseUrl}}/api/quizzes/create"
+          }
+        },
+        {
+          "name": "Get Quiz By Id",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/quizzes/{{quizId}}"
+          }
+        },
+        {
+          "name": "Get Quizzes By Course",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/quizzes/course/{{courseId}}"
+          }
+        },
+        {
+          "name": "Attempt Quiz (Student)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"answers\": [\n    { \"questionId\": 1, \"selectedOptionId\": 1 }\n  ]\n}"
+            },
+            "url": "{{baseUrl}}/api/quizzes/attempt/{{quizId}}"
+          }
+        },
+        {
+          "name": "My Quiz Results (Student)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/quizzes/me/results"
+          }
+        },
+        {
+          "name": "Results For a Quiz (Admin/Faculty)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/quizzes/{{quizId}}/results"
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 - Timetable",
+      "item": [
+        {
+          "name": "Create Timetable Entry (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"departmentId\": 1,\n  \"year\": 2,\n  \"semester\": 3,\n  \"courseId\": 1,\n  \"facultyId\": 1,\n  \"dayOfWeek\": \"MONDAY\",\n  \"startTime\": \"09:00:00\",\n  \"endTime\": \"10:00:00\",\n  \"room\": \"LH-101\"\n}"
+            },
+            "url": "{{baseUrl}}/api/timetable"
+          }
+        },
+        {
+          "name": "Filter Timetable",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/timetable?departmentId={{departmentId}}&year=2&semester=3"
+          }
+        },
+        {
+          "name": "My Timetable (Faculty)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/timetable/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 - Announcements",
+      "item": [
+        {
+          "name": "Create Announcement (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Mid-Semester Exams\",\n  \"content\": \"Mid-semester exams begin from Aug 5th.\",\n  \"departmentId\": null\n}"
+            },
+            "url": "{{baseUrl}}/api/announcements"
+          }
+        },
+        {
+          "name": "Get All Announcements",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/announcements"
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 - Dashboards",
+      "item": [
+        {
+          "name": "Admin Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/dashboard/admin"
+          }
+        },
+        {
+          "name": "Faculty Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/dashboard/faculty"
+          }
+        },
+        {
+          "name": "Student Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/dashboard/student"
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 - Student Self-Service",
+      "item": [
+        {
+          "name": "My Profile",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/students/me"
+          }
+        },
+        {
+          "name": "My Courses",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/students/me/courses"
+          }
+        },
+        {
+          "name": "My Learning Progress",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/students/me/progress"
+          }
+        }
+      ]
+    }
+  ]
+}
